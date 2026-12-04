@@ -8,9 +8,9 @@ public abstract class Amostra {
 
     private String status;
     private String analistaResponsavel;
-    private String registroProcessamento;
-    private String registroExtracao;
-    private String registroDeterminacao;
+    private Processamento processamento;
+    private Extracao extracao;
+    private Determinacao determinacao;
 
     public Amostra(
         int codigoAmostra,
@@ -29,57 +29,31 @@ public abstract class Amostra {
         this.status = "Coletada e Enviada";
     }
 
-    // Receber amostras
     public void receber(String analistaResponsavel) {
-        if (!"Coletada e Enviada".equals(this.status)) {
-            System.out.println("Erro: A amostra não está disponível para recebimento.");
-            return;
-        }
         this.analistaResponsavel = analistaResponsavel;
         this.status = "Recebida";
     }
 
-    //Registrar processamento
-    public void registrarProcessamento(String detalhesProcessamento) {
-        if (!"Recebida".equals(this.status)) {
-            System.out.println("Erro: A amostra precisa ser recebida antes do processamento.");
-            return;
-        }
-        this.registroProcessamento = detalhesProcessamento;
+    public void registrarProcessamento(Processamento processamento) {
+        this.processamento = processamento;
         this.status = "Processada";
     }
 
-    //Registrar extração
-    public void registrarExtracao(String detalhesExtracao) {
-        if (!"Processada".equals(this.status)) {
-            System.out.println("Erro: A amostra precisa ser processada antes da extração.");
-            return;
-        }
-        this.registroExtracao = detalhesExtracao;
+    public void registrarExtracao(Extracao extracao) {
+        this.extracao = extracao;
         this.status = "Extraída";
     }
 
-    //Registrar determinação
-    public void registrarDeterminacao(String resultadoDeterminacao) {
-        if (!"Extraída".equals(this.status)) {
-            System.out.println("Erro: A extração precisa ser feita antes da determinação.");
-            return;
-        }
-        this.registroDeterminacao = resultadoDeterminacao;
+    public void registrarDeterminacao(Determinacao determinacao) {
+        this.determinacao = determinacao;
         this.status = "Determinação Concluída";
     }
 
-    //Registrar descarte
     public void registrarDescarte(String destinacaoFinal) {
-        if ("Descartada".equals(this.status)) {
-            System.out.println("Erro: A amostra já foi descartada.");
-            return;
-        }
         this.destinacaoFinal = destinacaoFinal;
         this.status = "Descartada";
     }
 
-    //Visualizar relatórios
     public String gerarRelatorio() {
         return String.join(
             System.lineSeparator(),
@@ -88,10 +62,10 @@ public abstract class Amostra {
             "Diagnóstico: " + tipoDiagnostico,
             "Município: " + municipioColeta + " | Coordenadas: " + coordenadasColeta,
             "Coletor: " + responsavelColeta,
-            "Analista: " + (analistaResponsavel != null ? analistaResponsavel : "Pendente"),
-            "Processamento: " + (registroProcessamento != null ? registroProcessamento : "Pendente"),
-            "Extração: " + (registroExtracao != null ? registroExtracao : "Pendente"),
-            "Determinação: " + (registroDeterminacao != null ? registroDeterminacao : "Pendente"),
+            "Analista Recebimento: " + (analistaResponsavel != null ? analistaResponsavel : "Pendente"),
+            "Processamento: " + (processamento != null ? processamento.getResumo() : "Pendente"),
+            "Extração: " + (extracao != null ? extracao.getResumo() : "Pendente"),
+            "Determinação: " + (determinacao != null ? determinacao.getResumo() : "Pendente"),
             "Destinação Final: " + destinacaoFinal,
             getDetalhesEspecificos()
         );
@@ -99,10 +73,7 @@ public abstract class Amostra {
 
     public abstract String getDetalhesEspecificos();
 
-    // Getters e Setters
-    public int getCodigoAmostra() {
-        return codigoAmostra;
-    }
+    public int getCodigoAmostra() { return codigoAmostra; }
 
     public void setCodigoAmostra(int codigoAmostra) {
         if (codigoAmostra > 0) {
@@ -112,27 +83,10 @@ public abstract class Amostra {
         }
     }
 
-    public String getTipoDiagnostico() {
-        return tipoDiagnostico;
-    }
-
-    public String getMunicipioColeta() {
-        return municipioColeta;
-    }
-
-    public String getResponsavelColeta() {
-        return responsavelColeta;
-    }
-
-    public String getCoordenadasColeta() {
-        return coordenadasColeta;
-    }
-
-    public String getDestinacaoFinal() {
-        return destinacaoFinal;
-    }
-
-    public String getStatus() {
-        return status;
-    }
+    public String getTipoDiagnostico() { return tipoDiagnostico; }
+    public String getMunicipioColeta() { return municipioColeta; }
+    public String getResponsavelColeta() { return responsavelColeta; }
+    public String getCoordenadasColeta() { return coordenadasColeta; }
+    public String getDestinacaoFinal() { return destinacaoFinal; }
+    public String getStatus() { return status; }
 }
