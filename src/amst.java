@@ -14,11 +14,31 @@ public abstract class Amostra {
         this.coordenadasColeta = coordenadasColeta;
         this.destinacaoFinal = destinacaoFinal;
     }
-        
-    public int getcodigoAmostra() {
-        return codigoAmostra;
-    }
+    public Amostra(
+        int CodigoAmostra,
+        String tipoDiagnostico,
+        String municipioColeta,
+        String responsavelColeta,
+        String coordenadasColeta,
+        String destinacaoFinal
+
+        ){
+        public int (codigoAmostra);
+        this.tipoDiagnostico = tipoDiagnostico;
+        this.municipioColeta = municipioColeta;
+        this.responsavelColeta = responsavelColeta;
+        this.coordenadasColeta = coordenadasColeta;
+        this.destinacaoFinal = destinacaoFincal;
+        this.status = "Coleta e enviada";
+        }
+    public void receber(String analistaResponsavel) {
+        this.analistaResponsavel = analistaResponsavel;
+        this.status = "Recebida";
+}
+    public void registrarProcessamento(String detalhesProcessamento) {
     
+    
+    }
     public String gettipoDiagnostico() {
         return tipoDiagnostico;
     }
