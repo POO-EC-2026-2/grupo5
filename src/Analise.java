@@ -13,24 +13,13 @@ public abstract class Analise {
 
     public abstract String getResumo();
 
-    public String getdataInicio() {
-        return dataInicio;
-    }
-
-    public String getdataFim() {
-        return dataFim;
-    }
-
-    public String getanalista() {
-        return analista;
-    }
-
-    public Amostra getAmostra() {
-        return amostra;
-    }
+    public String getdataInicio() { return dataInicio; }
+    public String getdataFim() { return dataFim; }
+    public String getanalista() { return analista; }
+    public Amostra getAmostra() { return amostra; }
 }
 
-public class Processamento extends Analise {
+class Processamento extends Analise {
     private String metodo;
     private double temperatura;
 
@@ -40,13 +29,8 @@ public class Processamento extends Analise {
         this.temperatura = temperatura;
     }
 
-    public String getMetodo() {
-        return metodo;
-    }
-
-    public double getTemperatura() {
-        return temperatura;
-    }
+    public String getMetodo() { return metodo; }
+    public double getTemperatura() { return temperatura; }
 
     @Override
     public String getResumo() {
@@ -56,8 +40,7 @@ public class Processamento extends Analise {
     }
 }
 
-
-public class Extracao extends Analise {
+class Extracao extends Analise {
     private String solvente;
     private double rendimentoPercentual;
 
@@ -67,13 +50,8 @@ public class Extracao extends Analise {
         this.rendimentoPercentual = rendimentoPercentual;
     }
 
-    public String getSolvente() {
-        return solvente;
-    }
-
-    public double getRendimentoPercentual() {
-        return rendimentoPercentual;
-    }
+    public String getSolvente() { return solvente; }
+    public double getRendimentoPercentual() { return rendimentoPercentual; }
 
     @Override
     public String getResumo() {
@@ -83,7 +61,7 @@ public class Extracao extends Analise {
     }
 }
 
-public class Determinacao extends Analise {
+class Determinacao extends Analise {
     private String compostoAlvo;
     private String resultado;
 
@@ -93,13 +71,8 @@ public class Determinacao extends Analise {
         this.resultado = resultado;
     }
 
-    public String getCompostoAlvo() {
-        return compostoAlvo;
-    }
-
-    public String getResultado() {
-        return resultado;
-    }
+    public String getCompostoAlvo() { return compostoAlvo; }
+    public String getResultado() { return resultado; }
 
     @Override
     public String getResumo() {
