@@ -22,6 +22,7 @@
 
 ## 5. Decisões Arquiteturais
 Arquitetura MVC
+
 **Model** (Modelo): Gerencia os dados, estado da aplicação, acesso ao banco de dados e as regras de negócio.
 
 **View** (Visão): Exibe as informações ao usuário e capta interações na tela (como telas, formulários e componentes visuais), sem conter regras de negócio.
