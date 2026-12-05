@@ -11,6 +11,23 @@
 
 ## 3. Estrutura de Pastas
 ```
+grupo5/
+└── src/
+    └── main/
+        ├── java/
+        │   └── com/folium/
+        │       ├── App.java             # Classe principal que inicia a aplicação
+        │       ├── controller/          # Controladores das telas FXML
+        │       ├── model/               # Classes de domínio (ex: Usuario, Produto)
+        │       ├── dao/                 # Acesso ao banco de dados (ou repository)
+        │       ├── service/             # Regras de negócio
+        │       └── util/                # 
+        │
+        └── resources/
+            └── com/folium/
+                ├── view/                # Arquivos visuais .fxml
+                ├── css/                 # Folhas de estilo .css
+                └── images/              # Ícones e imagens do sistema
 
 
 ```
