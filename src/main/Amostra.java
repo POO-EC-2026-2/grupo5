@@ -28,8 +28,11 @@ public abstract class Amostra {
         this.destinacaoFinal = destinacaoFinal;
         this.status = "Coletada e Enviada";
     }
-
+    //Correção do t01 - Analista vazio ou nulo passa a não ser permitido
     public void receber(String analistaResponsavel) {
+        if (analistaResponsavel == null || analistaResponsavel.isBlank()){
+            throw new IllegalArgumentException("Analista responsável é obrigatório");
+        }
         this.analistaResponsavel = analistaResponsavel;
         this.status = "Recebida";
     }
@@ -39,7 +42,11 @@ public abstract class Amostra {
         this.status = "Processada";
     }
 
+    //Correção do t06 - A extração agora exige que o processamento já tenha sido registrado
     public void registrarExtracao(Extracao extracao) {
+        if (this.processamento == null) {
+            throw new IllegalStateException("Extração exige processamento prévio");
+        }
         this.extracao = extracao;
         this.status = "Extraída";
     }
@@ -75,12 +82,12 @@ public abstract class Amostra {
 
     public int getCodigoAmostra() { return codigoAmostra; }
 
+    //Correção t08 - Código menor ou igual a 0 passa a não ser permitido, antes só imprimia um aviso mas permitia o código
     public void setCodigoAmostra(int codigoAmostra) {
-        if (codigoAmostra > 0) {
-            this.codigoAmostra = codigoAmostra;
-        } else {
-            System.out.println("Erro: Código inválido");
+        if (codigoAmostra <= 0) {
+            throw new IllegalArgumentException("Código inválido: deve ser maior que 0");
         }
+        this.codigoAmostra = codigoAmostra;
     }
 
     public String getTipoDiagnostico() { return tipoDiagnostico; }
