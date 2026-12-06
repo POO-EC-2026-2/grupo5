@@ -1,7 +1,7 @@
 # grupo5
 Repositório do grupo 5
 
-# Sistema de Registro de Coleta e Análises de Amostras para Diagnóstico Fitossanitário
+# Folium - Sistema de Registro de Coleta e Análises de Amostras para Diagnóstico Fitossanitário
 
 ## Objetivo
 
