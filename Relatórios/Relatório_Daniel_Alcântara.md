@@ -2,6 +2,7 @@
 
 * **Aluno:** Daniel de Alcântara Araújo
 * **Grupo:** 05
+* * **Cargo:** Engenheiro de Testes/QA
 
 ---
 
