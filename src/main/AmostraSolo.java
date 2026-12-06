@@ -15,6 +15,17 @@ public class AmostraSolo extends Amostra {
         double umidadePercentual
     ) {
         super(codigoAmostra, tipoDiagnostico, municipioColeta, responsavelColeta, coordenadasColeta, destinacaoFinal);
+
+        // Correção do teste t04: profundidade não pode ser negativa
+        if (profundidadeCm < 0) {
+            throw new IllegalArgumentException("Profundidade não pode ser negativa");
+        }
+ 
+        // Correção dos testes t06 e t07: umidade deve estar entre 0% e 100%
+        if (umidadePercentual < 0 || umidadePercentual > 100) {
+            throw new IllegalArgumentException("Umidade deve estar entre 0% e 100%");
+        }
+        
         this.profundidadeCm = profundidadeCm;
         this.tipoSolo = tipoSolo;
         this.umidadePercentual = umidadePercentual;

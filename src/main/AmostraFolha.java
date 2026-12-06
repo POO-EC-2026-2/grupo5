@@ -13,6 +13,17 @@ public class AmostraFolha extends Amostra {
         String estagioMaturacao
     ) {
         super(codigoAmostra, tipoDiagnostico, municipioColeta, responsavelColeta, coordenadasColeta, destinacaoFinal);
+        
+        // Correção dos testes t05 e t07: área foliar deve ser maior que 0
+        if (areaFoliarCm2 <= 0) {
+            throw new IllegalArgumentException("Área foliar deve ser maior que 0");
+        }
+
+        // Correção dos testes t04 e t08: estágio de maturação não pode ser nulo nem vazio
+        if (estagioMaturacao == null || estagioMaturacao.isBlank()) {
+            throw new IllegalArgumentException("Estágio de maturação é obrigatório");
+        }
+        
         this.areaFoliarCm2 = areaFoliarCm2;
         this.estagioMaturacao = estagioMaturacao;
     }
