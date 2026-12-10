@@ -8,6 +8,10 @@ public class Processamento extends Analise {
 
     public Processamento(String dataInicio, String dataFim, String analista, Amostra amostra, String metodo, double temperatura) {
         super(dataInicio, dataFim, analista, amostra);
+        validarTexto(metodo, "Método de processamento");
+        if (Double.isNaN(temperatura) || temperatura < -273.15) {
+            throw new IllegalArgumentException("Temperatura não pode ser menor que -273,15 °C");
+        }
         this.metodo = metodo;
         this.temperatura = temperatura;
     }
