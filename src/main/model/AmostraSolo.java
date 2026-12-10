@@ -19,8 +19,6 @@ public class AmostraSolo extends Amostra {
         double umidadePercentual
     ) {
         super(codigoAmostra, tipoDiagnostico, municipioColeta, responsavelColeta, coordenadasColeta, destinacaoFinal);
-
-        // Novo - o construtor agora usa os setters, assim a validação fica em um lugar só
         setProfundidadeCm(profundidadeCm);
         setTipoSolo(tipoSolo);
         setUmidadePercentual(umidadePercentual);
@@ -30,7 +28,6 @@ public class AmostraSolo extends Amostra {
         return profundidadeCm;
     }
 
-    // Correção do teste t04: profundidade não pode ser negativa
     public void setProfundidadeCm(double profundidadeCm) {
         if (profundidadeCm < 0) {
             throw new IllegalArgumentException("Profundidade não pode ser negativa");
@@ -43,6 +40,9 @@ public class AmostraSolo extends Amostra {
     }
 
     public void setTipoSolo(String tipoSolo) {
+        if (tipoSolo == null || tipoSolo.isBlank()) {
+            throw new IllegalArgumentException("Tipo de solo é obrigatório");
+        }
         this.tipoSolo = tipoSolo;
     }
 
@@ -50,7 +50,6 @@ public class AmostraSolo extends Amostra {
         return umidadePercentual;
     }
 
-    // Correção dos testes t06 e t07: umidade deve estar entre 0% e 100%
     public void setUmidadePercentual(double umidadePercentual) {
         if (umidadePercentual < 0 || umidadePercentual > 100) {
             throw new IllegalArgumentException("Umidade deve estar entre 0% e 100%");
