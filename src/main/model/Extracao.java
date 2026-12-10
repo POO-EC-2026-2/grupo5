@@ -8,6 +8,10 @@ public class Extracao extends Analise {
 
     public Extracao(String dataInicio, String dataFim, String analista, Amostra amostra, String solvente, double rendimentoPercentual) {
         super(dataInicio, dataFim, analista, amostra);
+        validarTexto(solvente, "Solvente");
+        if (Double.isNaN(rendimentoPercentual) || rendimentoPercentual < 0 || rendimentoPercentual > 100) {
+            throw new IllegalArgumentException("Rendimento deve estar entre 0% e 100%");
+        }
         this.solvente = solvente;
         this.rendimentoPercentual = rendimentoPercentual;
     }
