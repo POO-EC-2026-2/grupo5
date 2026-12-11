@@ -1,1 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.folium.controller.LoginController"
+           styleClass="fundo" stylesheets="@folium.css">
+    <VBox prefWidth="340" maxWidth="-Infinity" maxHeight="-Infinity" spacing="6" styleClass="cartao">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Group>
+                <SVGPath content="M2 20 C2 9 10 2 22 2 C22 13 15 21 4 20 Z" fill="#5f8a45"/>
+                <SVGPath content="M3 21 L15 9" stroke="white" strokeWidth="1.4" fill="transparent"/>
+            </Group>
+            <Label text="FOLIUM" styleClass="nome-app-escuro"/>
+        </HBox>
+        <Label text="Controle de amostras de laboratório" styleClass="rotulo"/>
+        <Separator>
+            <VBox.margin><Insets top="10" bottom="10"/></VBox.margin>
+        </Separator>
+
+        <Label text="Usuário" styleClass="rotulo"/>
+        <TextField fx:id="campoLogin" onAction="#irParaSenha"/>
+
+        <Label text="Senha" styleClass="rotulo">
+            <VBox.margin><Insets top="8"/></VBox.margin>
+        </Label>
+        <PasswordField fx:id="campoSenha" onAction="#entrar"/>
+
+        <Label fx:id="labelErro" styleClass="erro">
+            <VBox.margin><Insets top="6"/></VBox.margin>
+        </Label>
+        <Button text="Entrar" onAction="#entrar" maxWidth="Infinity" styleClass="botao"/>
+    </VBox>
+</StackPane>
