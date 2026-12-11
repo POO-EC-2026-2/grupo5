@@ -1,1 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.folium.controller.MenuColetorController"
+            styleClass="fundo" stylesheets="@folium.css">
+    <top>
+        <HBox styleClass="cabecalho">
+            <Group>
+                <SVGPath content="M2 20 C2 9 10 2 22 2 C22 13 15 21 4 20 Z" fill="#a8c685"/>
+                <SVGPath content="M3 21 L15 9" stroke="#2e4a34" strokeWidth="1.4" fill="transparent"/>
+            </Group>
+            <Label text="FOLIUM" styleClass="nome-app"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="labelUsuario" styleClass="subtitulo-cab"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox styleClass="lateral">
+            <Button text="Nova amostra" onAction="#novaAmostra" maxWidth="Infinity" styleClass="botao-menu"/>
+            <Button text="Minhas amostras" onAction="#verAmostras" maxWidth="Infinity" styleClass="botao-menu"/>
+            <Button text="Relatórios" onAction="#verRelatorios" maxWidth="Infinity" styleClass="botao-menu"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Sair" onAction="#sair" maxWidth="Infinity" styleClass="botao-menu"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+            <Label text="Menu do coletor" styleClass="titulo-tela"/>
+            <Label text="Registre as amostras coletadas em campo e acompanhe o andamento delas no laboratório." styleClass="rotulo"/>
+            <Separator>
+                <VBox.margin><Insets top="8" bottom="8"/></VBox.margin>
+            </Separator>
+            <Label fx:id="labelTotal" styleClass="resumo"/>
+            <Label fx:id="labelAguardando" styleClass="resumo"/>
+            <Label fx:id="labelConcluidas" styleClass="resumo"/>
+        </VBox>
+    </center>
+</BorderPane>
