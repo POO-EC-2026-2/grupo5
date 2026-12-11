@@ -1,4 +1,4 @@
-## Diagrama de Casos de Uso - FOLIUM
+## diagrama caso de uso
 
 ```plantuml
 @startuml
