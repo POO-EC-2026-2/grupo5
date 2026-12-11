@@ -19,14 +19,14 @@ public class ExtracaoTest {
 
     //Teste e01 - Verificação se os getters de solvente e de rendimento funcionam adequadamente
     @Test
-    void e01_gettersDevemRetornarSolventeERendimentoDoConstrutor() {
+    void de01_gettersDevemRetornarSolventeERendimentoDoConstrutor() {
         assertEquals("Etanol", extracao.getSolvente());
         assertEquals(12.5, extracao.getRendimentoPercentual(), 0.001);
     }
 
     //Teste e02 - Verificação se o resumo da extração mostra amostra, solvente, rendimento, analista e datas
     @Test
-    void e02_resumoDeveMostrarDadosDaExtracao() {
+    void de02_resumoDeveMostrarDadosDaExtracao() {
         String resumo = extracao.getResumo();
         assertTrue(resumo.contains("Amostra #1"));
         assertTrue(resumo.contains("Solvente: Etanol"));
@@ -37,19 +37,19 @@ public class ExtracaoTest {
 
     //Teste e03 - Verificação se solvente vazio é recusado
     @Test
-    void e03_solventeVazioDeveSerRecusado() {
+    void de03_solventeVazioDeveSerRecusado() {
         assertThrows(Exception.class, () -> new Extracao("03/03", "04/03", "Maria", amostra, "", 12.5));
     }
 
     //Teste e04 - Verificação se rendimento abaixo de 0% é recusado
     @Test
-    void e04_rendimentoNegativoDeveSerRecusado() {
+    void de04_rendimentoNegativoDeveSerRecusado() {
         assertThrows(Exception.class, () -> new Extracao("03/03", "04/03", "Maria", amostra, "Etanol", -5.0));
     }
 
     //Teste e05 - Verificação se rendimento acima de 100% é recusado
     @Test
-    void e05_rendimentoAcimaDeCemDeveSerRecusado() {
+    void de05_rendimentoAcimaDeCemDeveSerRecusado() {
         assertThrows(Exception.class, () -> new Extracao("03/03", "04/03", "Maria", amostra, "Etanol", 150.0));
     }
 }
