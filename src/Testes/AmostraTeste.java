@@ -14,26 +14,26 @@ public class AmostraTeste {
 
     //Teste 01 - Verificar se receber a amostra com analista vazio é recusado
     @Test
-    void t01_receberComAnalistaVazioDeveSerRecusado() {
+    void am01_receberComAnalistaVazioDeveSerRecusado() {
         assertThrows(Exception.class, () -> amostra.receber(""));
     }
 
     //Teste 02 - Checar se cada amostra criada recebe o status de "Coletada e Enviada"
     @Test
-    void t02_amostraNovaComecaComoColetadaEEnviada() {
+    void am02_amostraNovaComecaComoColetadaEEnviada() {
         assertEquals("Coletada e Enviada", amostra.getStatus());
     }
 
     //Teste 03 - Checagem de mudança de status de "Coletada e Enviada" para "Recebida"
     @Test
-    void t03_receberMudaStatusParaRecebida() {
+    void am03_receberMudaStatusParaRecebida() {
         amostra.receber("Maria");
         assertEquals("Recebida", amostra.getStatus());
     }
 
     //Teste 04 - Checagem de mudança de status de "Recebida" para "Processada"
     @Test
-    void t04_processamentoMudaStatusParaProcessada() {
+    void am04_processamentoMudaStatusParaProcessada() {
         amostra.receber("Maria");
         amostra.registrarProcessamento(new Processamento("01/03", "02/03", "Maria", amostra, "Secagem", 60.0));
         assertEquals("Processada", amostra.getStatus());
@@ -41,7 +41,7 @@ public class AmostraTeste {
 
     //Teste 05 - Demonstração do fluxo completo
     @Test
-    void t05_fluxoCompletoTerminaEmDeterminacaoConcluida() {
+    void am05_fluxoCompletoTerminaEmDeterminacaoConcluida() {
         amostra.receber("Maria");
         amostra.registrarProcessamento(new Processamento("01/03", "02/03", "Maria", amostra, "Secagem", 60.0));
 
@@ -54,14 +54,14 @@ public class AmostraTeste {
 
     //Teste 06 - Extração sem o status de processamento é recusada
     @Test
-    void t06_extracaoSemProcessamentoDeveSerRecusada() {
+    void am06_extracaoSemProcessamentoDeveSerRecusada() {
         amostra.receber("Maria");
         assertThrows(Exception.class, () ->amostra.registrarExtracao(new Extracao("03/03", "04/03", "Maria", amostra, "Etanol", 12.5)));
     }
     
     //Teste 07 - Verificação de mudança de status para "Descartada"
     @Test
-    void t07_descarteMudaStatusParaDescartada() {
+    void am07_descarteMudaStatusParaDescartada() {
         amostra.receber("Maria");
         amostra.registrarDescarte("Incineração");
         assertEquals("Descartada", amostra.getStatus());
@@ -69,7 +69,7 @@ public class AmostraTeste {
 
     //Teste 08 - Verificação se código negativo ou igual a 0 é recusado
     @Test
-    void t08_codigoNegativoOuZeroDeveSerRecusado() {
+    void am08_codigoNegativoOuZeroDeveSerRecusado() {
         assertThrows(Exception.class, () -> new AmostraFolha(-5, "Nutricional", "Goiânia", "João", "-16.68,-49.25", "Descarte", 30.0, "Maduro"));
 
         assertThrows(Exception.class, () -> new AmostraFolha(0, "Nutricional", "Goiânia", "João", "-16.68,-49.25", "Descarte", 30.0, "Maduro"));
@@ -77,7 +77,7 @@ public class AmostraTeste {
 
     //Teste 09 - Verificar se o relatório de uma amostra nova mostra Processamento como pendente
     @Test
-    void t09_relatorioDeAmostraNovaMostraProcessamentoPendente() {
+    void am09_relatorioDeAmostraNovaMostraProcessamentoPendente() {
         assertTrue(amostra.gerarRelatorio().contains("Processamento: Pendente"));
     }
 }
