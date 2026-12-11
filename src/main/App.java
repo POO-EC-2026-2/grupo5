@@ -9,7 +9,7 @@ public class App extends Application{
 
     @Override
     public void start(Stage stage) throws Exception{
-        // Precisa existe pelo menos um usuário para conseguir fazer login
+        // Precisa existir pelo menos um usuário para conseguir fazer login
         Dados.getUsuarios().criarUsuariosPadraoSeVazio();
 
         Parent root = FXMLLoader.load(getClass().getResource("/com/folium/view/Login.fxml"));
