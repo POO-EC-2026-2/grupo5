@@ -19,14 +19,14 @@ public class DeterminacaoTest {
 
     //Teste d01 - Verificação se os getters de composto alvo e de resultado funcionam adequadamente
     @Test
-    void d01_gettersDevemRetornarCompostoEResultadoDoConstrutor() {
+    void de01_gettersDevemRetornarCompostoEResultadoDoConstrutor() {
         assertEquals("Flavonoides", determinacao.getCompostoAlvo());
         assertEquals("Positivo", determinacao.getResultado());
     }
 
     //Teste d02 - Verificação se o resumo da determinação mostra amostra, composto, resultado, analista e datas
     @Test
-    void d02_resumoDeveMostrarDadosDaDeterminacao() {
+    void de02_resumoDeveMostrarDadosDaDeterminacao() {
         String resumo = determinacao.getResumo();
         assertTrue(resumo.contains("Amostra #1"));
         assertTrue(resumo.contains("Composto: Flavonoides"));
@@ -37,13 +37,13 @@ public class DeterminacaoTest {
 
     //Teste d03 - Verificação se composto alvo vazio é recusado
     @Test
-    void d03_compostoAlvoVazioDeveSerRecusado() {
+    void de03_compostoAlvoVazioDeveSerRecusado() {
         assertThrows(Exception.class, () -> new Determinacao("05/03", "06/03", "Maria", amostra, "", "Positivo"));
     }
 
     //Teste d04 - Verificação se resultado vazio é recusado
     @Test
-    void d04_resultadoVazioDeveSerRecusado() {
+    void de04_resultadoVazioDeveSerRecusado() {
         assertThrows(Exception.class, () -> new Determinacao("05/03", "06/03", "Maria", amostra, "Flavonoides", ""));
     }
 }
