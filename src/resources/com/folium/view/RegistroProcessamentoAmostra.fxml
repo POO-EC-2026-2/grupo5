@@ -1,1 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.folium.controller.RegistroProcessamentoAmostraController"
+            styleClass="fundo" stylesheets="@folium.css">
+    <top>
+        <HBox styleClass="cabecalho">
+            <Group>
+                <SVGPath content="M2 20 C2 9 10 2 22 2 C22 13 15 21 4 20 Z" fill="#a8c685"/>
+                <SVGPath content="M3 21 L15 9" stroke="#2e4a34" strokeWidth="1.4" fill="transparent"/>
+            </Group>
+            <Label text="FOLIUM" styleClass="nome-app"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Processamento" styleClass="subtitulo-cab"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="14">
+            <padding><Insets top="24" right="40" bottom="20" left="40"/></padding>
+            <Label text="Processamento" styleClass="titulo-tela"/>
+            <Label text="Só aparecem amostras que o laboratório já recebeu." styleClass="rotulo"/>
+
+            <VBox spacing="5" styleClass="cartao" maxWidth="560">
+                <Label text="Amostra" styleClass="rotulo"/>
+                <ComboBox fx:id="comboAmostra" promptText="Escolha uma amostra" maxWidth="Infinity"/>
+                <Label fx:id="labelAviso" styleClass="aviso-suave"/>
+
+                <HBox spacing="14">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Data de início" styleClass="rotulo"/>
+                        <DatePicker fx:id="dataInicio" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Data de fim" styleClass="rotulo"/>
+                        <DatePicker fx:id="dataFim" maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+
+                <Label text="Método de processamento" styleClass="rotulo"/>
+                <TextField fx:id="campoMetodo" promptText="ex.: Secagem"/>
+                <Label text="Temperatura (°C)" styleClass="rotulo"/>
+                <TextField fx:id="campoTemperatura"/>
+            </VBox>
+
+            <HBox spacing="10" maxWidth="560">
+                <Button text="Registrar" onAction="#salvar" styleClass="botao"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Voltar" onAction="#voltar" styleClass="botao-claro"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
