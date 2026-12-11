@@ -1,0 +1,142 @@
+
+.fundo {
+    -fx-background-color: #f3efe6;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* faixa de cima */
+.cabecalho {
+    -fx-background-color: #2e4a34;
+    -fx-padding: 12 22 12 22;
+    -fx-spacing: 10;
+    -fx-alignment: center-left;
+}
+.nome-app {
+    -fx-text-fill: #f3efe6;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.subtitulo-cab {
+    -fx-text-fill: #c9d8b6;
+    -fx-font-size: 13px;
+}
+
+/* menu lateral */
+.lateral {
+    -fx-background-color: #3b5b40;
+    -fx-padding: 18 0 18 0;
+    -fx-min-width: 220;
+    -fx-pref-width: 220;
+}
+.botao-menu {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ece7d6;
+    -fx-font-size: 14px;
+    -fx-alignment: center-left;
+    -fx-padding: 11 22 11 22;
+    -fx-background-radius: 0;
+    -fx-cursor: hand;
+}
+.botao-menu:hover {
+    -fx-background-color: #4d7253;
+}
+
+/* botões normais */
+.botao {
+    -fx-background-color: #4f7a3d;
+    -fx-text-fill: white;
+    -fx-background-radius: 3;
+    -fx-padding: 7 18 7 18;
+    -fx-cursor: hand;
+}
+.botao:hover {
+    -fx-background-color: #426933;
+}
+.botao-claro {
+    -fx-background-color: transparent;
+    -fx-border-color: #4f7a3d;
+    -fx-border-radius: 3;
+    -fx-text-fill: #3d5f2e;
+    -fx-padding: 7 18 7 18;
+    -fx-cursor: hand;
+}
+.botao-claro:hover {
+    -fx-background-color: #e4ecd6;
+}
+.botao-perigo {
+    -fx-background-color: #9b4a3a;
+    -fx-text-fill: white;
+    -fx-background-radius: 3;
+    -fx-padding: 7 18 7 18;
+    -fx-cursor: hand;
+}
+.botao-perigo:hover {
+    -fx-background-color: #853c2e;
+}
+
+/* textos */
+.titulo-tela {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e4a34;
+}
+.nome-app-escuro {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e4a34;
+}
+.rotulo {
+    -fx-text-fill: #5a5a4a;
+    -fx-font-size: 12px;
+}
+.resumo {
+    -fx-font-size: 15px;
+    -fx-text-fill: #33382c;
+}
+.erro {
+    -fx-text-fill: #9b3a2a;
+}
+.aviso-suave {
+    -fx-text-fill: #7a6a3a;
+}
+
+/* caixa branca dos formulários */
+.cartao {
+    -fx-background-color: white;
+    -fx-border-color: #d6d0bf;
+    -fx-padding: 24;
+}
+
+/* campos */
+.text-field, .password-field {
+    -fx-background-color: white;
+    -fx-border-color: #b9b39f;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 6 8 6 8;
+}
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #4f7a3d;
+}
+.combo-box, .choice-box, .date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #b9b39f;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+
+/* tabela */
+.table-view .column-header-background {
+    -fx-background-color: #e3ddcc;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #33382c;
+    -fx-font-weight: bold;
+}
+.table-row-cell:selected {
+    -fx-background-color: #cfe0b8;
+}
+.table-row-cell:selected .text {
+    -fx-fill: #1f2a1a;
+}
