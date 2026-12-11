@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.folium.controller.ListaAmostrasController"
+            styleClass="fundo" stylesheets="@folium.css">
+    <top>
+        <HBox styleClass="cabecalho">
+            <Group>
+                <SVGPath content="M2 20 C2 9 10 2 22 2 C22 13 15 21 4 20 Z" fill="#a8c685"/>
+                <SVGPath content="M3 21 L15 9" stroke="#2e4a34" strokeWidth="1.4" fill="transparent"/>
+            </Group>
+            <Label text="FOLIUM" styleClass="nome-app"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Amostras" styleClass="subtitulo-cab"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="24" right="40" bottom="20" left="40"/></padding>
+            <Label fx:id="labelTitulo" styleClass="titulo-tela"/>
+            <Label fx:id="labelDica" styleClass="rotulo"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Buscar:" styleClass="rotulo"/>
+                <TextField fx:id="campoBusca" promptText="código, município, diagnóstico ou status" prefWidth="360"/>
+            </HBox>
+            <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="70"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="80"/>
+                    <TableColumn fx:id="colMunicipio" text="Município" prefWidth="160"/>
+                    <TableColumn fx:id="colDiagnostico" text="Diagnóstico" prefWidth="160"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="180"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+            <HBox spacing="10">
+                <Button fx:id="botaoEditar" text="Editar" onAction="#editar" styleClass="botao"/>
+                <Button fx:id="botaoExcluir" text="Excluir" onAction="#excluir" styleClass="botao-perigo"/>
+                <Button fx:id="botaoReceber" text="Receber amostra" onAction="#receber" styleClass="botao"/>
+                <Button fx:id="botaoDescartar" text="Descartar" onAction="#descartar" styleClass="botao-perigo"/>
+                <Button text="Ver relatório" onAction="#verRelatorio" styleClass="botao-claro"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Voltar" onAction="#voltar" styleClass="botao-claro"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
