@@ -9,12 +9,8 @@ import javafx.scene.control.TextInputDialog;
 
 import java.util.Optional;
 
-// Funções para trocar de tela e mostrar mensagens.
 public class Telas {
 
-    // Troca a tela atual pela tela do arquivo FXML indicado.
-    // "origem" pode ser qualquer componente da tela atual (um botão, um label...).
-    // Devolve o controller da tela nova, para dar para passar dados para ela.
     public static <T> T abrir(Node origem, String nomeDoFxml) {
         try {
             FXMLLoader loader = new FXMLLoader(Telas.class.getResource("/com/folium/view/" + nomeDoFxml));
@@ -28,7 +24,6 @@ public class Telas {
         }
     }
 
-    // Volta para o menu de acordo com quem está logado
     public static void voltarAoMenu(Node origem) {
         if (Sessao.ehColetor()) {
             abrir(origem, "MenuColetor.fxml");
@@ -62,7 +57,6 @@ public class Telas {
         alerta.showAndWait();
     }
 
-    // Pergunta Sim/Não. Devolve true se clicou em Sim
     public static boolean confirmar(String mensagem) {
         Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, mensagem, ButtonType.YES, ButtonType.NO);
         alerta.setTitle("FOLIUM");
@@ -71,7 +65,6 @@ public class Telas {
         return resposta.isPresent() && resposta.get() == ButtonType.YES;
     }
 
-    // Abre uma janelinha pedindo um texto
     public static Optional<String> perguntar(String titulo, String mensagem) {
         TextInputDialog dialogo = new TextInputDialog();
         dialogo.setTitle("FOLIUM");
