@@ -23,7 +23,7 @@ public class AnaliseTest {
 
     //Teste a01 - Verificação se os getters de datas e de analista herdados da classe Analise retornam os valores do construtor
     @Test
-    void a01_gettersDaAnaliseDevemRetornarValoresDoConstrutor() {
+    void an01_gettersDaAnaliseDevemRetornarValoresDoConstrutor() {
         assertEquals("01/03", processamento.getdataInicio());
         assertEquals("02/03", processamento.getdataFim());
         assertEquals("Maria", processamento.getanalista());
@@ -31,7 +31,7 @@ public class AnaliseTest {
 
     //Teste a02 - Verificação se a análise guarda a mesma amostra que recebeu no construtor
     @Test
-    void a02_getAmostraDeveRetornarAMesmaAmostraDoConstrutor() {
+    void an02_getAmostraDeveRetornarAMesmaAmostraDoConstrutor() {
         assertSame(amostra, processamento.getAmostra());
         assertSame(amostra, extracao.getAmostra());
         assertSame(amostra, determinacao.getAmostra());
@@ -39,31 +39,31 @@ public class AnaliseTest {
 
     //Teste a03 - Verificação se analista vazio é recusado
     @Test
-    void a03_analistaVazioDeveSerRecusado() {
+    void an03_analistaVazioDeveSerRecusado() {
         assertThrows(Exception.class, () -> new Processamento("01/03", "02/03", "", amostra, "Secagem", 60.0));
     }
 
     //Teste a04 - Verificação se analista nulo é recusado
     @Test
-    void a04_analistaNuloDeveSerRecusado() {
+    void an04_analistaNuloDeveSerRecusado() {
         assertThrows(Exception.class, () -> new Processamento("01/03", "02/03", null, amostra, "Secagem", 60.0));
     }
 
     //Teste a05 - Verificação se amostra nula é recusada
     @Test
-    void a05_amostraNulaDeveSerRecusada() {
+    void an05_amostraNulaDeveSerRecusada() {
         assertThrows(Exception.class, () -> new Processamento("01/03", "02/03", "Maria", null, "Secagem", 60.0));
     }
 
     //Teste a06 - Verificação se data de início vazia é recusada
     @Test
-    void a06_dataInicioVaziaDeveSerRecusada() {
+    void an06_dataInicioVaziaDeveSerRecusada() {
         assertThrows(Exception.class, () -> new Processamento("", "02/03", "Maria", amostra, "Secagem", 60.0));
     }
 
     //Teste a07 - Verificação se data de fim vazia é recusada
     @Test
-    void a07_dataFimVaziaDeveSerRecusada() {
+    void an07_dataFimVaziaDeveSerRecusada() {
         assertThrows(Exception.class, () -> new Processamento("01/03", "", "Maria", amostra, "Secagem", 60.0));
     }
 }
