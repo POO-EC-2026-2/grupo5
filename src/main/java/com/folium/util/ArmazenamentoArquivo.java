@@ -12,14 +12,11 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-// Guarda e lê listas de objetos em um arquivo.
-// Os objetos precisam ser "Serializable" (Amostra, Analise e Usuario já são).
 public class ArmazenamentoArquivo {
 
     public static <T> void salvarLista(String caminho, List<T> lista) {
         try {
             Path arquivo = Paths.get(caminho);
-            // Cria a pasta (ex.: "dados") se ela ainda não existir
             if (arquivo.getParent() != null) {
                 Files.createDirectories(arquivo.getParent());
             }
@@ -31,7 +28,6 @@ public class ArmazenamentoArquivo {
         }
     }
 
-    // Se o arquivo ainda não existe (primeira vez que o sistema roda), devolve uma lista vazia
     @SuppressWarnings("unchecked")
     public static <T> List<T> carregarLista(String caminho) {
         File arquivo = new File(caminho);
