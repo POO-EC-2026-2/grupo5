@@ -3,9 +3,6 @@ package com.folium.util;
 import com.folium.model.Perfil;
 import com.folium.model.Usuario;
 
-// Guarda quem está logado no momento.
-// A tela de Login chama Sessao.iniciar(usuario) e as outras telas
-// usam Sessao.getUsuarioLogado() para saber quem está usando o sistema.
 public class Sessao {
     private static Usuario usuarioLogado;
 
