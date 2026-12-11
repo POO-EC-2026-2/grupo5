@@ -1,3 +1,6 @@
+## Diagrama de Casos de Uso - FOLIUM
+
+```plantuml
 @startuml
 skinparam actorStyle awesome
 left to right direction
@@ -38,3 +41,4 @@ UC9 <-- Analista
 UC10 <-- Analista
 UC12 <-- Analista
 @enduml
+```
