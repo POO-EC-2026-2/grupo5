@@ -15,7 +15,6 @@ import javafx.scene.control.TextField;
 
 import java.util.List;
 
-// UC4 - extração, só para amostras que já foram processadas
 public class RegistroExtracaoAmostraController {
 
     @FXML
