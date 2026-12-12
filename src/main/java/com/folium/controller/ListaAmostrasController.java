@@ -99,6 +99,7 @@ public class ListaAmostrasController {
         }
         lista.sort(Comparator.comparingInt(Amostra::getCodigoAmostra));
         tabela.setItems(FXCollections.observableArrayList(lista));
+        tabela.refresh();
     }
 
     private Amostra amostraSelecionada() {
@@ -148,7 +149,8 @@ public class ListaAmostrasController {
             return;
         }
         if (!a.getStatus().equals(Status.COLETADA)) {
-            Telas.aviso("Só dá para receber amostras com status \"" + Status.COLETADA + "\".");
+            Telas.aviso("Só dá para receber amostras com status \"" + Status.COLETADA + "\". Status atual: \"" + a.getStatus() + "\".");
+            carregarTabela();
             return;
         }
         try {
