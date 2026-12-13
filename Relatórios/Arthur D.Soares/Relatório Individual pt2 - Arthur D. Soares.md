@@ -10,7 +10,7 @@ Continuei como líder técnico do grupo, responsável pela gerência, pela organ
 
 Prints das reuniões
 
-Pode acessar as imagens [aqui](./prints%20reuniões/).
+Pode acessar as imagens [AQUI](./prints%20reuniões/).
 
 **Front-end.** Foi onde mais trabalhei nesta etapa. Montei as telas do sistema em JavaFX, cada uma com seu arquivo `.fxml` e seu controller:
 
@@ -35,7 +35,7 @@ Fiz também o estilo visual do sistema no folium.css, ajustei o tamanho da janel
 
 Print do erro ao Run no VSCode
 
-Pode acessar a imagem [aqui](./image.png/)
+Pode acessar a imagem [AQUI](./image.png/)
 
 ## 3. Contribuição além do atribuído
 
